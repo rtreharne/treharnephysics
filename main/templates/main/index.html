@@ -1,0 +1,343 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Treharne Physics | Physics Tutor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{% static 'main/styles.css' %}" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="nav-wrap">
+        <nav class="navbar">
+          <div class="brand">Treharne Physics</div>
+          <button class="nav-toggle" type="button" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+          <div class="nav-links">
+            <a href="#top">Home</a>
+            <a href="#about">About</a>
+            <a href="#testimonials">Testimonials</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#booking">Booking</a>
+          </div>
+        </nav>
+      </header>
+
+      <main id="top">
+        <section class="hero">
+          <div class="hero-stack">
+            <img
+              class="hero-logo"
+              src="{% static 'main/logo.png' %}"
+              alt="Treharne Physics logo"
+            />
+            <h1>Treharne Physics</h1>
+            <p class="lead">GCSE and A-Level Tutoring and Exam Preparation.</p>
+          </div>
+        </section>
+
+        <section id="about" class="about">
+          <div class="about-inner">
+            <h2>About</h2>
+            <p>
+              I'm <strong>Robert Treharne</strong>, an experienced
+              <strong>Physics tutor</strong> with over <strong>20 years</strong>
+              of one-to-one teaching at <strong>GCSE</strong> and
+              <strong>A-level</strong>. I specialise in helping students build
+              confidence, deepen understanding, and improve exam performance.
+              Many of my students typically improve by one to two grades through
+              structured, personalised tuition.
+            </p>
+            <p>
+              I hold a <strong>Master's degree in Physics</strong> from the
+              <strong>University of Warwick</strong> and a
+              <strong>PhD in Physics</strong> from the
+              <strong>University of Durham</strong>. I'm currently a
+              <strong>Senior Lecturer</strong> at the
+              <strong>University of Liverpool</strong>, where I specialise in
+              <strong>educational technology</strong> and developing effective
+              learning systems. This academic background strongly informs my
+              tutoring approach: clear explanations, careful pacing, and a focus
+              on understanding rather than rote learning.
+            </p>
+            <p>
+              I tutor <strong>GCSE</strong> and <strong>A-level Physics</strong>
+              across the major UK exam boards, including
+              <strong>AQA</strong>, <strong>OCR</strong>, and
+              <strong>Eduqas</strong>. Each session is tailored to the individual
+              student, whether they need support catching up, consolidating key
+              topics, or pushing for top grades. I place particular emphasis on
+              <strong>exam technique</strong>, <strong>problem-solving</strong>,
+              and building confidence under exam conditions.
+            </p>
+            <p>
+              Outside teaching, I'm a <strong>keen gardener</strong> - an
+              interest that mirrors my approach to tutoring: patient, methodical,
+              and focused on steady progress. With the right support and time,
+              students grow in confidence and capability, and results follow
+              naturally.
+            </p>
+            <div class="about-photos">
+              <img
+                src="{% static 'main/with_the_dog.jpg' %}"
+                alt="Tutor portrait with a dog"
+              />
+              <img
+                src="{% static 'main/a_new_garden.jpg' %}"
+                alt="Tutor portrait in a garden"
+              />
+              <img
+                src="{% static 'main/in_garden.jpg' %}"
+                alt="Tutor portrait outdoors"
+              />
+            </div>
+          </div>
+        </section>
+
+        <section id="testimonials" class="testimonials">
+          <div class="testimonials-inner">
+            <h2>Testimonials</h2>
+            <div class="testimonial-grid">
+              <article class="testimonial-card">
+                <p class="rating" aria-label="5 out of 5 stars">
+                  &#9733;&#9733;&#9733;&#9733;&#9733;
+                </p>
+                <p>
+                  Rob is a brilliant tutor. My daughter was struggling with Physics
+                  A Level throughout Y12 and very close to dropping it. She started
+                  lessons with Rob in the summer holidays and he has completely
+                  transformed her view of the subject and her belief in her own
+                  ability. Abbie is now just weeks away from sitting her A levels
+                  and with Rob's help, is thriving in Physics.
+                </p>
+                <p class="author">LK</p>
+              </article>
+              <article class="testimonial-card">
+                <p class="rating" aria-label="5 out of 5 stars">
+                  &#9733;&#9733;&#9733;&#9733;&#9733;
+                </p>
+                <p>
+                  Robert is a very experienced tutor with a passion to see his
+                  students excel. He has an ability to break down difficult
+                  concepts making it easy for my daughter to easily grasp the
+                  subject. Even after one lesson, I could see the transformation in
+                  my daughter's attitude she was more confident. I have been
+                  impressed with her progress that I have recommended Robert to
+                  other parents.
+                </p>
+                <p class="author">AS</p>
+              </article>
+              <article class="testimonial-card">
+                <p class="rating" aria-label="5 out of 5 stars">
+                  &#9733;&#9733;&#9733;&#9733;&#9733;
+                </p>
+                <p>
+                  We have had two lessons so far - covering GCSE Maths and Physics
+                  specifically exam prep - and Rob seems great. He's a really fun
+                  warm and approachable tutor. My son is really happy to go to his
+                  lessons and feels Rob will definitely help him raise his grades
+                  in both subjects.
+                </p>
+                <p class="author">CM</p>
+              </article>
+              <article class="testimonial-card">
+                <p class="rating" aria-label="5 out of 5 stars">
+                  &#9733;&#9733;&#9733;&#9733;&#9733;
+                </p>
+                <p>
+                  AMAZING TUTOR. My son is Dyslexic, Dyscalculia &amp; has a poor
+                  working memory, he is at university and has extra tuition from
+                  Rob for Maths. Rob has helped him gain confidence and to catch up
+                  in his subject. We both recommend him 100%.
+                </p>
+                <p class="author">FH</p>
+              </article>
+              <article class="testimonial-card">
+                <p class="rating" aria-label="4 out of 5 stars">
+                  &#9733;&#9733;&#9733;&#9733;&#9734;
+                </p>
+                <p>
+                  Rob is the best, I met him at a time I had difficulties in
+                  writing my experimental report. Being a good tutor he is, he made
+                  every thing so easy, he even explain a lot that am confident in
+                  producing a good write up.
+                </p>
+                <p class="author">EN</p>
+              </article>
+              <article class="testimonial-card">
+                <p class="rating" aria-label="5 out of 5 stars">
+                  &#9733;&#9733;&#9733;&#9733;&#9733;
+                </p>
+                <p>Really helpful and learned a lot in just 1 hour.</p>
+                <p class="author">GM</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="pricing" class="pricing">
+          <div class="pricing-inner">
+            <h2>Pricing</h2>
+            <p class="pricing-lead">
+              <strong>£21 per 30-minute session.</strong>
+            </p>
+            <p>Sessions can be booked in blocks of <strong>up to 2 hours</strong>.</p>
+            <p>
+              <strong>Payment is requested in advance</strong> for individual
+              (ad hoc) sessions. Cancellations made at least
+              <strong>24 hours</strong> before the session are fully refundable.
+            </p>
+            <p>
+              There is <strong>no obligation</strong> to book ongoing sessions -
+              many families choose to start with a single session and continue
+              only if it proves helpful.
+            </p>
+            <p><strong>Regular weekly slots</strong> are available by arrangement.</p>
+            <p>
+              After booking, you will receive an email confirming the session and
+              payment details. Once payment is completed, a
+              <strong>final confirmation</strong> and
+              <strong>online meeting link</strong> will be sent.
+            </p>
+          </div>
+        </section>
+
+        <section id="booking" class="booking">
+          <div class="booking-inner">
+            <h2>Booking</h2>
+            <p class="booking-intro">
+              Select a 30-minute slot and choose a duration in 30-minute blocks.
+              Only the next 30 days are shown.
+            </p>
+            {% if booking_message %}
+              <p class="booking-message">{{ booking_message }}</p>
+            {% endif %}
+            {% if booking_error %}
+              <p class="booking-error">{{ booking_error }}</p>
+            {% endif %}
+            <div class="booking-grid">
+              {% if calendar_days %}
+                <div class="calendar">
+                  {% for day in calendar_days %}
+                    <div class="calendar-day">
+                      <p class="day-label">{{ day.date|date:"D d M" }}</p>
+                      <div class="day-slots">
+                        {% for slot in day.slots %}
+                          <a
+                            class="slot-btn{% if day.date_str == selected_date and slot.time_str == selected_time %} selected{% endif %}"
+                            href="?date={{ day.date_str }}&time={{ slot.time_str }}#booking"
+                          >
+                            {{ slot.time_str }}
+                          </a>
+                        {% endfor %}
+                      </div>
+                    </div>
+                  {% endfor %}
+                </div>
+              {% else %}
+                <p class="booking-empty">
+                  No availability in the next 30 days.
+                </p>
+              {% endif %}
+
+              <form class="booking-form" method="post" action="#booking">
+                {% csrf_token %}
+                <input type="hidden" name="date" value="{{ selected_date }}" />
+                <input
+                  type="hidden"
+                  name="start_time"
+                  value="{{ selected_time }}"
+                />
+                <div class="selected-slot">
+                  Selected:
+                  {% if selected_date and selected_time %}
+                    {{ selected_date }} {{ selected_time }}
+                  {% else %}
+                    Choose a slot from the calendar
+                  {% endif %}
+                </div>
+                <label for="id_name">Name</label>
+                {{ form.name }}
+              <label for="id_email">Email</label>
+              {{ form.email }}
+              <label for="id_phone">Phone (optional)</label>
+              {{ form.phone }}
+              <label for="id_level">Level</label>
+              {{ form.level }}
+                <div class="exam-board-field" id="exam-board-field">
+                  <label for="id_exam_board">Exam board</label>
+                  {{ form.exam_board }}
+                </div>
+              <label for="id_duration">Duration</label>
+              {{ form.duration }}
+              <label for="id_notes">Notes (optional)</label>
+              {{ form.notes }}
+              <button class="btn primary" type="submit">Request booking</button>
+            </form>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script>
+      (function () {
+        const levelField = document.getElementById("id_level");
+        const examField = document.getElementById("id_exam_board");
+        const examWrap = document.getElementById("exam-board-field");
+
+        function toggleExamBoard() {
+          if (!levelField || !examWrap) {
+            return;
+          }
+          const show = levelField.value !== "";
+          if (show) {
+            examWrap.classList.add("active");
+            if (examField) {
+              examField.disabled = false;
+            }
+          } else {
+            examWrap.classList.remove("active");
+            if (examField) {
+              examField.disabled = true;
+              examField.value = "";
+            }
+          }
+        }
+
+        if (levelField) {
+          levelField.addEventListener("change", toggleExamBoard);
+          toggleExamBoard();
+        }
+
+        const form = document.querySelector(".booking-form");
+        const calendar = document.querySelector(".calendar");
+        if (form && calendar) {
+          const setCalendarHeight = () => {
+            calendar.style.maxHeight = `${form.offsetHeight}px`;
+          };
+          setCalendarHeight();
+          window.addEventListener("resize", setCalendarHeight);
+        }
+
+        const navToggle = document.querySelector(".nav-toggle");
+        const navLinks = document.querySelector(".nav-links");
+        if (navToggle && navLinks) {
+          navToggle.addEventListener("click", () => {
+            const isOpen = navLinks.classList.toggle("open");
+            navToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
