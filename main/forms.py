@@ -43,6 +43,6 @@ class BookingRequestForm(forms.Form):
         cleaned_data = super().clean()
         level = cleaned_data.get("level")
         exam_board = cleaned_data.get("exam_board")
-        if level and not exam_board:
+        if level == "a-level" and not exam_board:
             self.add_error("exam_board", "Please select an exam board.")
         return cleaned_data

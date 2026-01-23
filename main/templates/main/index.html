@@ -29,6 +29,7 @@
             <a href="#testimonials">Testimonials</a>
             <a href="#pricing">Pricing</a>
             <a href="#booking">Booking</a>
+            <a href="#faq">FAQs</a>
           </div>
         </nav>
       </header>
@@ -43,6 +44,7 @@
             />
             <h1>Treharne Physics</h1>
             <p class="lead">GCSE and A-Level Tutoring and Exam Preparation.</p>
+            <a class="btn primary" href="#booking">Book a session</a>
           </div>
         </section>
 
@@ -287,8 +289,83 @@
             </div>
           </div>
         </section>
+
+        <section id="faq" class="faq">
+          <div class="faq-inner">
+            <h2>Frequently asked questions</h2>
+            <div class="faq-list">
+              <div class="faq-item">
+                <h3>What does my child need for an online session?</h3>
+                <p>
+                  A calculator, pens, and paper (yes - real paper!). Writing
+                  things out is an important part of learning Physics and helps
+                  students think more clearly, organise their working, and
+                  retain ideas.
+                </p>
+              </div>
+              <div class="faq-item">
+                <h3>Do we need a camera and microphone?</h3>
+                <p>
+                  Yes. It is important that we can see and hear each other. This
+                  allows me to explain ideas clearly, check understanding in
+                  real time, and respond immediately if something is not quite
+                  clicking - just as I would in person.
+                </p>
+              </div>
+              <div class="faq-item">
+                <h3>How do online sessions work?</h3>
+                <p>
+                  Sessions take place via video call using a shared whiteboard
+                  and worked examples. Students are encouraged to write,
+                  calculate, and talk through their thinking throughout, rather
+                  than passively watch.
+                </p>
+              </div>
+              <div class="faq-item">
+                <h3>Is tutoring suitable if my child is struggling?</h3>
+                <p>
+                  Absolutely. Many students start tutoring feeling unsure or
+                  lacking confidence. Sessions are paced carefully, with key
+                  ideas revisited and explained in different ways until they
+                  make sense.
+                </p>
+              </div>
+              <div class="faq-item">
+                <h3>Do you set homework?</h3>
+                <p>
+                  If helpful, I can suggest short practice tasks or exam-style
+                  questions between sessions. This is always optional and
+                  tailored to the student's needs, timetable, and workload.
+                </p>
+              </div>
+              <div class="faq-item">
+                <h3>Do you record the sessions?</h3>
+                <p>
+                  No. Sessions are not recorded. This helps create a relaxed,
+                  focused environment where students feel comfortable asking
+                  questions and making mistakes. It also avoids privacy concerns
+                  and encourages active participation during the session.
+                </p>
+              </div>
+              <div class="faq-item">
+                <h3>Safeguarding and professionalism</h3>
+                <p>
+                  I take safeguarding and professionalism very seriously. I
+                  hold an enhanced DBS check and have extensive experience
+                  working with young people in both school and university
+                  settings. All sessions are conducted in a professional,
+                  structured manner, with clear boundaries and appropriate
+                  communication at all times.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
     </div>
+    <button class="back-to-top" type="button" aria-label="Back to top">
+      Back to top
+    </button>
     <script>
       (function () {
         const levelField = document.getElementById("id_level");
@@ -299,7 +376,7 @@
           if (!levelField || !examWrap) {
             return;
           }
-          const show = levelField.value !== "";
+          const show = levelField.value === "a-level";
           if (show) {
             examWrap.classList.add("active");
             if (examField) {
@@ -335,6 +412,48 @@
           navToggle.addEventListener("click", () => {
             const isOpen = navLinks.classList.toggle("open");
             navToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+          });
+        }
+
+        const navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
+        navAnchors.forEach((link) => {
+          link.addEventListener("click", (event) => {
+            const targetId = link.getAttribute("href");
+            if (!targetId) {
+              return;
+            }
+            const target = document.querySelector(targetId);
+            if (!target) {
+              return;
+            }
+            event.preventDefault();
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+            if (navLinks && navLinks.classList.contains("open")) {
+              navLinks.classList.remove("open");
+              navToggle.setAttribute("aria-expanded", "false");
+            }
+          });
+        });
+
+        const backToTop = document.querySelector(".back-to-top");
+        const heroSection = document.querySelector(".hero");
+        if (backToTop && heroSection) {
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  backToTop.classList.remove("visible");
+                } else {
+                  backToTop.classList.add("visible");
+                }
+              });
+            },
+            { threshold: 0.2 }
+          );
+          observer.observe(heroSection);
+
+          backToTop.addEventListener("click", () => {
+            window.scrollTo({ top: 0, behavior: "smooth" });
           });
         }
       })();

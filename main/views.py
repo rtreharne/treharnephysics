@@ -163,12 +163,18 @@ def home(request):
             elif not is_range_available(date, start_time, duration):
                 booking_error = "That time is no longer available. Please choose another slot."
             else:
+                level = form.cleaned_data["level"]
+                exam_board = (
+                    form.cleaned_data["exam_board"]
+                    if level == Booking.LEVEL_A_LEVEL
+                    else None
+                )
                 booking = Booking(
                     name=form.cleaned_data["name"],
                     email=form.cleaned_data["email"],
                     phone=form.cleaned_data["phone"],
-                    level=form.cleaned_data["level"],
-                    exam_board=form.cleaned_data["exam_board"],
+                    level=level,
+                    exam_board=exam_board,
                     notes=form.cleaned_data["notes"],
                     date=date,
                     start_time=start_time,
