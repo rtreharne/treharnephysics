@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Your booking is confirmed</title>
+  </head>
+  <body style="margin: 0; background: #f7f7f7; font-family: Roboto, Arial, sans-serif; color: #003380;">
+    <div style="max-width: 600px; margin: 0 auto; padding: 24px;">
+      <div style="background: #ffffff; border: 2px solid #003380; border-radius: 12px; padding: 24px;">
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+          <img src="{{ logo_url }}" alt="Treharne Physics logo" style="width: 48px; height: auto;" />
+          <div style="font-size: 20px; font-weight: 700;">Treharne Physics</div>
+        </div>
+        <h1 style="margin: 0 0 12px; font-size: 22px;">Your booking is confirmed</h1>
+        <p style="margin: 0 0 12px; line-height: 1.6;">
+          Hi {{ booking_name }}, thank you for your payment. Your session is confirmed.
+        </p>
+        <div style="margin: 16px 0;">
+          <a
+            href="{{ meeting_link }}"
+            style="display: inline-block; background: #aa0000; color: #ffffff; text-decoration: none; padding: 12px 18px; border-radius: 8px; font-weight: 700;"
+          >
+            Open meeting link
+          </a>
+        </div>
+        <p style="margin: 0 0 12px; line-height: 1.6;">
+          Need to cancel? Use the link below for a full refund up to 24 hours before the session.
+        </p>
+        <p style="margin: 0 0 16px;">
+          <a href="{{ cancel_url }}" style="color: #003380;">Cancel booking</a>
+        </p>
+        <div style="border-top: 2px solid #003380; padding-top: 12px;">
+          <p style="margin: 0 0 6px; font-weight: 700;">Booking details</p>
+          <p style="margin: 0 0 4px;">Date: {{ booking_date }}</p>
+          <p style="margin: 0 0 4px;">Time: {{ booking_time }}</p>
+          <p style="margin: 0 0 4px;">Duration: {{ duration_minutes }} minutes</p>
+          <p style="margin: 0;">
+            Price: &pound;{{ total_price_gbp }} (&pound;{{ price_per_30_gbp }} per 30 minutes)
+          </p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,6 +1,6 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en"{% if booking_message or booking_error %} class="no-smooth-scroll"{% endif %}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -17,13 +17,38 @@
     <div class="page">
       <header class="nav-wrap">
         <nav class="navbar">
-          <div class="brand">Treharne Physics</div>
-          <button class="nav-toggle" type="button" aria-expanded="false">
-            <span></span>
-            <span></span>
-            <span></span>
-          </button>
-          <div class="nav-links">
+          <div class="nav-left">
+            <div class="brand">Treharne Physics</div>
+            <button
+              class="nav-toggle"
+              type="button"
+              aria-expanded="false"
+              aria-controls="nav-links"
+              aria-label="Toggle navigation"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M4 6.5h16M4 12h16M4 17.5h16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </button>
+          </div>
+          <div class="nav-links" id="nav-links">
+            <button class="nav-close" type="button" aria-label="Close navigation">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M6 6l12 12M18 6l-12 12"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </button>
             <a href="#top">Home</a>
             <a href="#about">About</a>
             <a href="#testimonials">Testimonials</a>
@@ -45,6 +70,7 @@
             <h1>Treharne Physics</h1>
             <p class="lead">GCSE and A-Level Tutoring and Exam Preparation.</p>
             <a class="btn primary" href="#booking">Book a session</a>
+            <a class="btn info wiggle" href="#about">More info</a>
           </div>
         </section>
 
@@ -217,76 +243,131 @@
         <section id="booking" class="booking">
           <div class="booking-inner">
             <h2>Booking</h2>
-            <p class="booking-intro">
-              Select a 30-minute slot and choose a duration in 30-minute blocks.
-              Only the next 30 days are shown.
-            </p>
-            {% if booking_message %}
-              <p class="booking-message">{{ booking_message }}</p>
+            {% if not booking_message %}
+              <p class="booking-intro">
+                Select a 30-minute slot and choose a duration in 30-minute blocks.
+                Only the next 30 days are shown.
+              </p>
             {% endif %}
-            {% if booking_error %}
+            {% if booking_message %}
+              <p class="booking-message">{{ booking_message|linebreaksbr }}</p>
+              <div class="booking-actions">
+                <a class="btn primary" href="/#booking">Book another session</a>
+              </div>
+            {% elif booking_error %}
               <p class="booking-error">{{ booking_error }}</p>
             {% endif %}
-            <div class="booking-grid">
-              {% if calendar_days %}
-                <div class="calendar">
-                  {% for day in calendar_days %}
-                    <div class="calendar-day">
-                      <p class="day-label">{{ day.date|date:"D d M" }}</p>
-                      <div class="day-slots">
-                        {% for slot in day.slots %}
-                          <a
-                            class="slot-btn{% if day.date_str == selected_date and slot.time_str == selected_time %} selected{% endif %}"
-                            href="?date={{ day.date_str }}&time={{ slot.time_str }}#booking"
-                          >
-                            {{ slot.time_str }}
-                          </a>
-                        {% endfor %}
-                      </div>
-                    </div>
-                  {% endfor %}
+            {% if not booking_message %}
+              {% if is_staff %}
+                <div class="booking-key">
+                  <div class="key-item">
+                    <span class="slot-btn slot-key">11:00</span>
+                    <span>Available</span>
+                  </div>
+                  <div class="key-item">
+                    <span class="slot-btn slot-key is-disabled is-pending">11:00</span>
+                    <span>Requested</span>
+                  </div>
+                  <div class="key-item">
+                    <span class="slot-btn slot-key is-disabled is-confirmed">11:00</span>
+                    <span>Confirmed</span>
+                  </div>
                 </div>
-              {% else %}
-                <p class="booking-empty">
-                  No availability in the next 30 days.
-                </p>
               {% endif %}
+              <div class="booking-grid">
+                {% if calendar_days %}
+                  <div class="calendar">
+                    {% for day in calendar_days %}
+                      <div class="calendar-day">
+                        <p class="day-label">{{ day.date|date:"D d M" }}</p>
+                        <div class="day-slots">
+                          {% for slot in day.slots %}
+                            {% if slot.status == "available" %}
+                              <a
+                                class="slot-btn slot-select{% if day.date_str == selected_date and slot.time_str == selected_time %} selected{% endif %}"
+                                data-date="{{ day.date_str }}"
+                                data-time="{{ slot.time_str }}"
+                                href="?date={{ day.date_str }}&time={{ slot.time_str }}#booking"
+                              >
+                                {{ slot.time_str }}
+                              </a>
+                            {% elif slot.status == "pending" %}
+                              <span class="slot-btn is-disabled is-pending">
+                                {{ slot.time_str }}
+                              </span>
+                            {% else %}
+                              {% if is_staff and slot.booking %}
+                                <button
+                                  type="button"
+                                  class="slot-btn is-disabled is-confirmed slot-detail"
+                                  data-name="{{ slot.booking.name }}"
+                                  data-email="{{ slot.booking.email }}"
+                                  data-phone="{{ slot.booking.phone }}"
+                                  data-level="{{ slot.booking.level }}"
+                                  data-exam-board="{{ slot.booking.exam_board }}"
+                                  data-notes="{{ slot.booking.notes }}"
+                                  data-date="{{ slot.booking.date_str }}"
+                                  data-time="{{ slot.booking.time_str }}"
+                                  data-duration="{{ slot.booking.duration }}"
+                                  data-meeting-link="{{ slot.booking.meeting_link }}"
+                                >
+                                  {{ slot.time_str }}
+                                </button>
+                              {% else %}
+                                <span class="slot-btn is-disabled is-confirmed">
+                                  {{ slot.time_str }}
+                                </span>
+                              {% endif %}
+                            {% endif %}
+                          {% endfor %}
+                        </div>
+                      </div>
+                    {% endfor %}
+                  </div>
+                {% else %}
+                  <p class="booking-empty">
+                    No availability in the next 30 days.
+                  </p>
+                {% endif %}
 
-              <form class="booking-form" method="post" action="#booking">
-                {% csrf_token %}
-                <input type="hidden" name="date" value="{{ selected_date }}" />
-                <input
-                  type="hidden"
-                  name="start_time"
-                  value="{{ selected_time }}"
-                />
-                <div class="selected-slot">
-                  Selected:
-                  {% if selected_date and selected_time %}
-                    {{ selected_date }} {{ selected_time }}
-                  {% else %}
-                    Choose a slot from the calendar
-                  {% endif %}
-                </div>
-                <label for="id_name">Name</label>
-                {{ form.name }}
-              <label for="id_email">Email</label>
-              {{ form.email }}
-              <label for="id_phone">Phone (optional)</label>
-              {{ form.phone }}
-              <label for="id_level">Level</label>
-              {{ form.level }}
-                <div class="exam-board-field" id="exam-board-field">
-                  <label for="id_exam_board">Exam board</label>
-                  {{ form.exam_board }}
-                </div>
-              <label for="id_duration">Duration</label>
-              {{ form.duration }}
-              <label for="id_notes">Notes (optional)</label>
-              {{ form.notes }}
-              <button class="btn primary" type="submit">Request booking</button>
-            </form>
-            </div>
+                <form class="booking-form" method="post" action="#booking">
+                  {% csrf_token %}
+                  <input type="hidden" name="date" value="{{ selected_date }}" />
+                  <input
+                    type="hidden"
+                    name="start_time"
+                    value="{{ selected_time }}"
+                  />
+                  <div class="selected-slot">
+                    Selected:
+                    <span id="selected-slot-value">
+                      {% if selected_date and selected_time %}
+                        {{ selected_date }} {{ selected_time }}
+                      {% else %}
+                        Choose a slot from the calendar
+                      {% endif %}
+                    </span>
+                  </div>
+                  <label for="id_name">Name</label>
+                  {{ form.name }}
+                  <label for="id_email">Email</label>
+                  {{ form.email }}
+                  <label for="id_phone">Phone (optional)</label>
+                  {{ form.phone }}
+                  <label for="id_level">Level</label>
+                  {{ form.level }}
+                  <div class="exam-board-field" id="exam-board-field">
+                    <label for="id_exam_board">Exam board</label>
+                    {{ form.exam_board }}
+                  </div>
+                  <label for="id_duration">Duration</label>
+                  {{ form.duration }}
+                  <label for="id_notes">Notes (optional)</label>
+                  {{ form.notes }}
+                  <button class="btn primary" type="submit">Request booking</button>
+                </form>
+              </div>
+            {% endif %}
           </div>
         </section>
 
@@ -362,10 +443,77 @@
           </div>
         </section>
       </main>
+      <footer class="site-footer">
+        <p>&copy; Treharne Physics {% now "Y" %}</p>
+      </footer>
     </div>
+    {% if is_staff %}
+      <div class="booking-modal" aria-hidden="true">
+        <div
+          class="booking-modal-content"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="booking-modal-title"
+        >
+          <div class="booking-modal-header">
+            <h3 id="booking-modal-title">Booking details</h3>
+            <button class="modal-close" type="button">Close</button>
+          </div>
+          <div class="booking-modal-grid">
+            <div class="booking-modal-row">
+              <span class="modal-label">Name</span>
+              <span class="modal-value" id="modal-name"></span>
+            </div>
+            <div class="booking-modal-row">
+              <span class="modal-label">Email</span>
+              <span class="modal-value" id="modal-email"></span>
+            </div>
+            <div class="booking-modal-row">
+              <span class="modal-label">Phone</span>
+              <span class="modal-value" id="modal-phone"></span>
+            </div>
+            <div class="booking-modal-row">
+              <span class="modal-label">Level</span>
+              <span class="modal-value" id="modal-level"></span>
+            </div>
+            <div class="booking-modal-row">
+              <span class="modal-label">Exam board</span>
+              <span class="modal-value" id="modal-board"></span>
+            </div>
+            <div class="booking-modal-row">
+              <span class="modal-label">Date</span>
+              <span class="modal-value" id="modal-date"></span>
+            </div>
+            <div class="booking-modal-row">
+              <span class="modal-label">Time</span>
+              <span class="modal-value" id="modal-time"></span>
+            </div>
+            <div class="booking-modal-row">
+              <span class="modal-label">Duration</span>
+              <span class="modal-value" id="modal-duration"></span>
+            </div>
+          </div>
+          <div class="booking-modal-notes">
+            <span class="modal-label">Notes</span>
+            <p id="modal-notes"></p>
+          </div>
+          <div class="booking-modal-actions">
+            <a
+              id="modal-meeting-link"
+              class="btn primary"
+              href="#"
+              target="_blank"
+              rel="noopener"
+            >
+              Open meeting link
+            </a>
+          </div>
+        </div>
+      </div>
+    {% endif %}
     <button class="back-to-top" type="button" aria-label="Back to top">
       Back to top
-    </button>
+      </button>
     <script>
       (function () {
         const levelField = document.getElementById("id_level");
@@ -406,12 +554,84 @@
           window.addEventListener("resize", setCalendarHeight);
         }
 
+        const modal = document.querySelector(".booking-modal");
+        if (modal) {
+          const modalClose = modal.querySelector(".modal-close");
+          const modalName = document.getElementById("modal-name");
+          const modalEmail = document.getElementById("modal-email");
+          const modalPhone = document.getElementById("modal-phone");
+          const modalLevel = document.getElementById("modal-level");
+          const modalBoard = document.getElementById("modal-board");
+          const modalDate = document.getElementById("modal-date");
+          const modalTime = document.getElementById("modal-time");
+          const modalDuration = document.getElementById("modal-duration");
+          const modalNotes = document.getElementById("modal-notes");
+          const modalLink = document.getElementById("modal-meeting-link");
+
+          const closeModal = () => {
+            modal.classList.remove("open");
+            modal.setAttribute("aria-hidden", "true");
+          };
+
+          document.querySelectorAll(".slot-detail").forEach((button) => {
+            button.addEventListener("click", () => {
+              const data = button.dataset;
+              modalName.textContent = data.name || "Not provided";
+              modalEmail.textContent = data.email || "Not provided";
+              modalPhone.textContent = data.phone || "Not provided";
+              modalLevel.textContent = data.level || "Not provided";
+              modalBoard.textContent = data.examBoard || "Not provided";
+              modalDate.textContent = data.date || "Not provided";
+              modalTime.textContent = data.time || "Not provided";
+              modalDuration.textContent = data.duration
+                ? `${data.duration} mins`
+                : "Not provided";
+              modalNotes.textContent = data.notes || "Not provided";
+
+              if (data.meetingLink) {
+                modalLink.href = data.meetingLink;
+                modalLink.style.display = "inline-flex";
+              } else {
+                modalLink.href = "#";
+                modalLink.style.display = "none";
+              }
+
+              modal.classList.add("open");
+              modal.setAttribute("aria-hidden", "false");
+            });
+          });
+
+          modalClose.addEventListener("click", closeModal);
+          modal.addEventListener("click", (event) => {
+            if (event.target === modal) {
+              closeModal();
+            }
+          });
+          document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && modal.classList.contains("open")) {
+              closeModal();
+            }
+          });
+        }
+
         const navToggle = document.querySelector(".nav-toggle");
         const navLinks = document.querySelector(".nav-links");
+        const navClose = document.querySelector(".nav-close");
         if (navToggle && navLinks) {
-          navToggle.addEventListener("click", () => {
-            const isOpen = navLinks.classList.toggle("open");
+          const setNavState = (isOpen) => {
+            navLinks.classList.toggle("open", isOpen);
             navToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+            document.body.classList.toggle("nav-open", isOpen);
+          };
+          navToggle.addEventListener("click", () => {
+            const isOpen = !navLinks.classList.contains("open");
+            setNavState(isOpen);
+          });
+          if (navClose) {
+            navClose.addEventListener("click", () => setNavState(false));
+          }
+          navLinks.querySelectorAll('a[href^="#"]').forEach((link) => {
+            link.addEventListener("click", () => setNavState(false));
           });
         }
 
@@ -455,6 +675,66 @@
           backToTop.addEventListener("click", () => {
             window.scrollTo({ top: 0, behavior: "smooth" });
           });
+        }
+
+        const scrollBehavior = document.documentElement.classList.contains(
+          "no-smooth-scroll"
+        )
+          ? "auto"
+          : "smooth";
+        const nameField = document.getElementById("id_name");
+        const selectedDateInput = document.querySelector('input[name="date"]');
+        const selectedTimeInput = document.querySelector('input[name="start_time"]');
+        const selectedSlotValue = document.getElementById("selected-slot-value");
+
+        document.querySelectorAll(".slot-select").forEach((slot) => {
+          slot.addEventListener("click", (event) => {
+            event.preventDefault();
+            const date = slot.dataset.date || "";
+            const time = slot.dataset.time || "";
+
+            if (selectedDateInput) {
+              selectedDateInput.value = date;
+            }
+            if (selectedTimeInput) {
+              selectedTimeInput.value = time;
+            }
+            if (selectedSlotValue) {
+              selectedSlotValue.textContent = date && time ? `${date} ${time}` : "";
+            }
+
+            document.querySelectorAll(".slot-btn.selected").forEach((btn) => {
+              btn.classList.remove("selected");
+            });
+            slot.classList.add("selected");
+
+            const url = new URL(window.location.href);
+            url.searchParams.set("date", date);
+            url.searchParams.set("time", time);
+            url.hash = "booking";
+            window.history.replaceState({}, "", url.toString());
+
+            if (form) {
+              form.scrollIntoView({ behavior: scrollBehavior, block: "start" });
+            }
+            if (nameField) {
+              nameField.focus({ preventScroll: true });
+            }
+          });
+        });
+        if (
+          nameField &&
+          selectedDateInput &&
+          selectedDateInput.value &&
+          selectedTimeInput &&
+          selectedTimeInput.value
+        ) {
+          setTimeout(() => {
+            if (form) {
+              form.scrollIntoView({ behavior: scrollBehavior, block: "start" });
+            }
+            nameField.focus({ preventScroll: true });
+          }, 100);
         }
       })();
     </script>

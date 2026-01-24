@@ -1,0 +1,15 @@
+Hi {{ booking_name }},
+
+Thank you for your payment. Your session is confirmed.
+
+Meeting link:
+{{ meeting_link }}
+
+Cancel link (full refund up to 24 hours before the session):
+{{ cancel_url }}
+
+Booking details
+- Date: {{ booking_date }}
+- Time: {{ booking_time }}
+- Duration: {{ duration_minutes }} minutes
+- Price: GBP {{ total_price_gbp }} (GBP {{ price_per_30_gbp }} per 30 minutes)

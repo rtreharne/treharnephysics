@@ -10,10 +10,26 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
+import os
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+
+def load_env_file(path):
+    if not path.exists():
+        return
+    with path.open("r", encoding="utf-8") as handle:
+        for line in handle:
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, value = line.split("=", 1)
+            os.environ.setdefault(key.strip(), value.strip())
+
+
+load_env_file(BASE_DIR / ".env")
 
 
 # Quick-start development settings - unsuitable for production
@@ -25,7 +41,8 @@ SECRET_KEY = 'django-insecure-16pdrd9td_w7=l9=b$w$dqxafpd1$u3kgbr^(8gsti!^1lhk%p
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['treharnephysics.co.uk', 'www.treharnephysics.co.uk']
+CSRF_TRUSTED_ORIGINS = ['https://treharnephysics.co.uk', 'https://www.treharnephysics.co.uk']
 
 
 # Application definition
@@ -117,9 +134,27 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 
-# Email (development)
-EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
-DEFAULT_FROM_EMAIL = 'no-reply@treharnephysics.co.uk'
+# Email
+EMAIL_BACKEND = 'main.email_backend.RoutingEmailBackend'
+DEFAULT_FROM_EMAIL = os.environ.get(
+    'DEFAULT_FROM_EMAIL', 'robert@treharnephysics.co.uk'
+)
+BREVO_SMTP_HOST = os.environ.get('BREVO_SMTP_HOST', 'smtp-relay.brevo.com')
+BREVO_SMTP_PORT = int(os.environ.get('BREVO_SMTP_PORT', '587'))
+BREVO_SMTP_USER = os.environ.get('BREVO_SMTP_USER', '')
+BREVO_SMTP_PASSWORD = os.environ.get('BREVO_SMTP_PASSWORD', '')
+BREVO_SMTP_USE_TLS = os.environ.get('BREVO_SMTP_USE_TLS', '1') == '1'
+
+STRIPE_SECRET_KEY = os.environ.get('STRIPE_SECRET_KEY', '')
+STRIPE_WEBHOOK_SECRET = os.environ.get('STRIPE_WEBHOOK_SECRET', '')
+STRIPE_PUBLISHABLE_KEY = os.environ.get('STRIPE_PUBLISHABLE_KEY', '')
+
+TWILIO_ACCOUNT_SID = os.environ.get('TWILIO_ACCOUNT_SID', '')
+TWILIO_AUTH_TOKEN = os.environ.get('TWILIO_AUTH_TOKEN', '')
+TWILIO_FROM_NUMBER = os.environ.get('TWILIO_FROM_NUMBER', '')
+TUTOR_PHONE_NUMBER = os.environ.get('TUTOR_PHONE_NUMBER', '')
+
+JITSI_BASE_URL = os.environ.get('JITSI_BASE_URL', 'https://meet.jit.si')
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field

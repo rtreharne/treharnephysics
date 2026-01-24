@@ -12,6 +12,10 @@ html {
   scroll-behavior: smooth;
 }
 
+html.no-smooth-scroll {
+  scroll-behavior: auto;
+}
+
 body {
   margin: 0;
   font-family: "Roboto";
@@ -52,6 +56,14 @@ body {
   gap: 16px;
 }
 
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1;
+  justify-content: space-between;
+}
+
 .brand {
   font-size: 1.6rem;
   font-weight: 700;
@@ -64,25 +76,32 @@ body {
   font-size: 0.95rem;
 }
 
+.nav-close {
+  display: none;
+}
+
 .nav-toggle {
   display: none;
-  border: 2px solid var(--blue);
-  background: var(--white);
-  border-radius: 10px;
-  width: 42px;
-  height: 36px;
-  padding: 6px;
+  border: none;
+  background: transparent;
+  border-radius: 0;
+  width: 56px;
+  height: 52px;
+  padding: 0;
   cursor: pointer;
   align-items: center;
   justify-content: center;
-  gap: 4px;
 }
 
-.nav-toggle span {
-  display: block;
-  width: 100%;
-  height: 2px;
-  background: var(--blue);
+.nav-toggle svg {
+  width: 32px;
+  height: 32px;
+  color: var(--blue);
+  filter: drop-shadow(1px 1px 0 rgba(170, 0, 0, 0.6));
+}
+
+.nav-toggle svg path {
+  stroke-width: 3;
 }
 
 .nav-links a {
@@ -180,10 +199,41 @@ h1 {
   border-color: var(--red);
 }
 
+.btn.info {
+  background: var(--blue);
+  color: var(--white);
+  border-color: var(--blue);
+}
+
+.btn.wiggle {
+  animation: wiggle 3.2s ease-in-out infinite;
+  transform-origin: center;
+}
+
 .btn:hover {
   transform: translateY(-1px);
   box-shadow: 0 10px 20px rgba(0, 51, 128, 0.2);
   border-color: var(--red);
+}
+
+@keyframes wiggle {
+  0%,
+  82%,
+  100% {
+    transform: rotate(0deg);
+  }
+  86% {
+    transform: rotate(-2deg);
+  }
+  90% {
+    transform: rotate(2deg);
+  }
+  94% {
+    transform: rotate(-1deg);
+  }
+  98% {
+    transform: rotate(1deg);
+  }
 }
 
 .about {
@@ -372,12 +422,39 @@ h1 {
   margin: 0 0 20px;
 }
 
+.booking-actions {
+  display: flex;
+  justify-content: center;
+}
+
 .booking-message {
   color: var(--blue);
 }
 
 .booking-error {
   color: var(--red);
+}
+
+.booking-key {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.key-item {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font-weight: 700;
+  color: var(--blue);
+}
+
+.slot-btn.slot-key {
+  min-width: 62px;
+  text-align: center;
 }
 
 .booking-grid {
@@ -431,6 +508,136 @@ h1 {
   color: var(--white);
 }
 
+.slot-btn.is-disabled {
+  background: #e6e6e6;
+  border-color: #bdbdbd;
+  color: #6b6b6b;
+  pointer-events: none;
+}
+
+.slot-btn.is-disabled.slot-detail {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.slot-btn.is-pending {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.slot-btn.is-confirmed {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.booking-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 30;
+}
+
+.booking-modal.open {
+  display: flex;
+}
+
+.booking-modal-content {
+  background: var(--white);
+  border: 3px solid var(--blue);
+  border-radius: 16px;
+  padding: 24px;
+  width: min(520px, 100%);
+}
+
+.booking-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.booking-modal-header h3 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.modal-close {
+  border: 2px solid var(--blue);
+  background: var(--white);
+  color: var(--blue);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.booking-modal-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.booking-modal-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.modal-label {
+  font-weight: 700;
+  color: var(--red);
+}
+
+.modal-value {
+  text-align: right;
+}
+
+.booking-modal-notes {
+  margin-top: 16px;
+  border-top: 2px solid var(--blue);
+  padding-top: 12px;
+}
+
+.booking-modal-notes p {
+  margin: 6px 0 0;
+  line-height: 1.5;
+}
+
+.booking-modal-actions {
+  margin-top: 16px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.site-footer {
+  padding: 96px 28px;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f7f7f7;
+  color: var(--blue);
+  font-weight: 700;
+  background-image: linear-gradient(
+    to bottom,
+    var(--blue) 0 70%,
+    var(--red) 70% 100%
+  );
+  background-size: 100% 6px;
+  background-repeat: no-repeat;
+  background-position: left bottom;
+}
+
+.site-footer p {
+  margin: 0;
+  width: 100%;
+  text-align: center;
+}
+
 .slot-empty {
   font-size: 0.85rem;
 }
@@ -447,6 +654,7 @@ h1 {
   padding: 20px;
   display: grid;
   gap: 12px;
+  scroll-margin-top: 100px;
 }
 
 .booking-form label {
@@ -473,6 +681,7 @@ h1 {
   color: var(--blue);
   background: var(--white);
 }
+
 
 .booking-form textarea {
   width: 100%;
@@ -586,18 +795,69 @@ h1 {
 
   .nav-toggle {
     display: inline-flex;
-    align-self: flex-end;
   }
 
   .nav-links {
-    display: none;
+    position: fixed;
+    inset: 0;
+    background: var(--blue);
+    color: var(--white);
     flex-direction: column;
-    gap: 10px;
-    padding-top: 8px;
-    border-top: 2px solid var(--blue);
+    gap: 0;
+    padding: 80px 28px 40px;
+    justify-content: space-evenly;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+    text-align: center;
   }
 
   .nav-links.open {
-    display: flex;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .nav-links a {
+    color: var(--white);
+    font-size: 1.6rem;
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .nav-links a:hover {
+    color: var(--red);
+    border-color: var(--red);
+  }
+
+  .nav-close {
+    display: inline-flex;
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    border: none;
+    background: transparent;
+    color: var(--white);
+    border-radius: 8px;
+    padding: 6px;
+    width: 40px;
+    height: 36px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .nav-close svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  body.nav-open {
+    overflow: hidden;
+  }
+
+  body.nav-open .back-to-top {
+    opacity: 0;
+    pointer-events: none;
   }
 }

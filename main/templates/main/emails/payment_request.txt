@@ -1,0 +1,15 @@
+Hi {{ booking_name }},
+
+Please complete payment for your tutoring session using the link below:
+
+{{ payment_url }}
+
+Booking details
+- Date: {{ booking_date }}
+- Time: {{ booking_time }}
+- Duration: {{ duration_minutes }} minutes
+- Price: GBP {{ total_price_gbp }} (GBP {{ price_per_30_gbp }} per 30 minutes)
+
+This payment link expires in 24 hours.
+
+If you did not request this booking, you can ignore this email.

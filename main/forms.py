@@ -15,6 +15,7 @@ class BookingRequestForm(forms.Form):
         ("wjec", "WJEC"),
         ("eduqas", "Eduqas"),
         ("ccea", "CCEA"),
+        ("other", "Other / Don't know"),
     ]
 
     DURATION_CHOICES = [
@@ -38,11 +39,3 @@ class BookingRequestForm(forms.Form):
     date = forms.DateField(input_formats=["%Y-%m-%d"])
     start_time = forms.TimeField(input_formats=["%H:%M"])
     duration = forms.TypedChoiceField(choices=DURATION_CHOICES, coerce=int)
-
-    def clean(self):
-        cleaned_data = super().clean()
-        level = cleaned_data.get("level")
-        exam_board = cleaned_data.get("exam_board")
-        if level == "a-level" and not exam_board:
-            self.add_error("exam_board", "Please select an exam board.")
-        return cleaned_data

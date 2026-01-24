@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import AvailabilityBlock, Booking, WeeklyAvailability
+from .models import AvailabilityBlock, Booking, EmailSettings, WeeklyAvailability
 
 
 @admin.register(AvailabilityBlock)
@@ -29,7 +29,18 @@ class BookingAdmin(admin.ModelAdmin):
         "start_time",
         "duration_minutes",
         "status",
+        "payment_status",
     )
     list_filter = ("status", "date")
     search_fields = ("name", "email")
     ordering = ("-created_at",)
+
+
+@admin.register(EmailSettings)
+class EmailSettingsAdmin(admin.ModelAdmin):
+    list_display = ("use_brevo", "updated_at")
+
+    def has_add_permission(self, request):
+        if EmailSettings.objects.exists():
+            return False
+        return super().has_add_permission(request)
